@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>KAMAR BAIHAQI — Cloud Document Storage</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -14,58 +15,85 @@
 <body>
   <div class="app-shell">
     <aside class="sidebar">
-      <a class="brand" href="#"><span class="brand-mark">KB</span><span>KAMAR <b>BAIHAQI</b><small>Cloud Document Storage</small></span></a>
+      <a class="brand" href="#" aria-label="Kamar Baihaqi">
+        <span class="brand-mark">KB</span>
+        <span>KAMAR <b>BAIHAQI</b><small>Cloud Document Storage</small></span>
+      </a>
       <div class="side-label">WORKSPACE</div>
-      <button class="nav-item active" data-view="overview"><span>▦</span> Overview</button>
-      <div class="side-label bucket-label">STORAGE BUCKETS <button id="addBucketBtn" title="Tambah bucket">＋</button></div>
-      <nav id="bucketNav" class="bucket-nav"></nav>
+      <button class="nav-item active" id="overviewNav" type="button"><span>▦</span> Overview</button>
+      <div class="side-label bucket-label">STORAGE BUCKETS <button id="addBucketBtn" title="Tambah bucket" type="button">＋</button></div>
+      <nav id="bucketNav" class="bucket-nav" aria-label="Daftar bucket"></nav>
       <div class="sidebar-bottom"><div class="status-dot"></div><span id="connectionLabel">Menghubungkan...</span></div>
     </aside>
 
     <main class="main">
       <header class="topbar">
         <div><div class="eyebrow">CLOUD STORAGE / WORKSPACE</div><h1 id="pageTitle">Overview</h1></div>
-        <div class="top-actions"><span class="storage-pill">● Supabase Storage</span><button class="avatar">KB</button></div>
+        <div class="top-actions"><span class="storage-pill">● Supabase Storage</span><button class="avatar" type="button">KB</button></div>
       </header>
 
       <section id="overviewView">
-        <div class="welcome"><div><p class="eyebrow yellow">YOUR FILES, ONE PLACE</p><h2>Selamat datang di<br><span>Kamar Baihaqi.</span></h2><p class="welcome-copy">Simpan, kelola, dan temukan dokumenmu dengan mudah.</p></div><div class="welcome-art">▤</div></div>
+        <div class="welcome">
+          <div><p class="eyebrow yellow">YOUR FILES, ONE PLACE</p><h2>Selamat datang di<br><span>Kamar Baihaqi.</span></h2><p class="welcome-copy">Simpan, kelola, dan temukan dokumenmu dengan mudah.</p></div>
+          <div class="welcome-art" aria-hidden="true">▤</div>
+        </div>
+
         <div class="stats-grid">
           <article class="stat-card"><span>Total Bucket</span><strong id="bucketCount">5</strong><small>Storage workspace</small></article>
           <article class="stat-card"><span>Total Dokumen</span><strong id="fileCount">0</strong><small>File tersimpan</small></article>
           <article class="stat-card"><span>Total Folder</span><strong id="folderCount">0</strong><small>Folder terorganisir</small></article>
-          <article class="stat-card"><span>Status Sistem</span><strong class="online">Online</strong><small>Supabase connection</small></article>
+          <article class="stat-card"><span>Bucket Memenuhi Target</span><strong id="qualifiedCount">0/5</strong><small>Minimal 3 file per bucket</small></article>
         </div>
-        <div class="section-heading"><div><p class="eyebrow">QUICK ACCESS</p><h3>Storage Buckets</h3></div><button class="outline-btn" id="overviewAddBucket">＋ Buat Bucket</button></div>
+
+        <div class="section-heading">
+          <div><p class="eyebrow">QUICK ACCESS</p><h3>Storage Buckets</h3></div>
+          <div class="heading-actions">
+            <button class="outline-btn" id="setupFoldersBtn" type="button">▤ Siapkan Folder Standar</button>
+            <button class="outline-btn" id="overviewAddBucket" type="button">＋ Buat Bucket</button>
+          </div>
+        </div>
         <div class="bucket-grid" id="bucketCards"></div>
+        <p class="helper-note">Target praktikum: minimal 3 file pada setiap bucket. Angka pada kartu dihitung dari file yang benar-benar tersimpan di Supabase Storage.</p>
       </section>
 
       <section id="bucketView" class="hidden">
-        <div class="bucket-toolbar"><div><p class="eyebrow">BUCKET STORAGE</p><h2 id="bucketHeading">bucket-akademik</h2><p class="muted" id="bucketDescription">Kelola dokumen dalam bucket ini.</p></div><div class="toolbar-actions"><button class="outline-btn" id="newFolderBtn">＋ Folder</button><label class="primary-btn upload-btn">↑ Upload File<input id="fileInput" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"></label></div></div>
+        <div class="bucket-toolbar">
+          <div><p class="eyebrow">BUCKET STORAGE</p><h2 id="bucketHeading">bucket-akademik</h2><p class="muted" id="bucketDescription">Kelola dokumen dalam bucket ini.</p></div>
+          <div class="toolbar-actions">
+            <button class="outline-btn" id="backFolderBtn" type="button" disabled>← Kembali</button>
+            <button class="outline-btn" id="newFolderBtn" type="button">＋ Folder</button>
+            <label class="primary-btn upload-btn">↑ Upload File<input id="fileInput" type="file" multiple accept=".pdf,.docx,.xlsx,.jpg,.jpeg,.doc,.xls,.png"></label>
+          </div>
+        </div>
         <div class="content-panel">
-          <div class="file-tools"><div class="breadcrumb" id="breadcrumb">Root /</div><input id="searchInput" class="search" type="search" placeholder="Cari nama file..."></div>
-          <div id="dropZone" class="drop-zone"><span class="upload-icon">⇧</span><b>Drag & drop file di sini</b><span>atau gunakan tombol Upload File · PDF, Word, Excel, JPG, PNG</span></div>
-          <div class="table-wrap"><table><thead><tr><th>NAMA</th><th>JENIS</th><th>UKURAN</th><th>DIUNGGAH</th><th>AKSI</th></tr></thead><tbody id="fileTable"><tr><td colspan="5" class="empty">Pilih bucket untuk melihat file.</td></tr></tbody></table></div>
+          <div class="file-tools">
+            <div class="breadcrumb" id="breadcrumb">Root /</div>
+            <input id="searchInput" class="search" type="search" placeholder="Cari file di seluruh folder bucket ini..." autocomplete="off">
+          </div>
+          <div id="searchNotice" class="search-notice hidden"></div>
+          <div id="dropZone" class="drop-zone">
+            <span class="upload-icon">⇧</span><b>Drag &amp; drop file di sini</b>
+            <span>atau gunakan tombol Upload File · PDF, DOCX, XLSX, JPG</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>NAMA</th><th>JENIS</th><th>UKURAN</th><th>LOKASI / DIUNGGAH</th><th>AKSI</th></tr></thead>
+              <tbody id="fileTable"><tr><td colspan="5" class="empty">Pilih bucket untuk melihat file.</td></tr></tbody>
+            </table>
+          </div>
         </div>
       </section>
+
       <footer>© 2026 KAMAR BAIHAQI <span>Cloud Document Storage</span></footer>
     </main>
   </div>
-  <div id="toast" class="toast"></div>
-<div id="pdfModal" class="pdf-modal hidden">
-  <div class="pdf-modal-card">
-    <div class="pdf-modal-head">
-      <strong id="pdfModalTitle">Pratinjau PDF</strong>
-      <button id="closePdfModal" class="file-action">
-        Tutup ✕
-      </button>
-    </div>
-    <iframe id="pdfFrame" title="Pratinjau PDF"></iframe>
-  </div>
-</div>
 
-  <script>
-    // Form actions are attached in app.js. This inline block is intentionally empty.
-  </script>
+  <div id="pdfModal" class="pdf-modal hidden" role="dialog" aria-modal="true" aria-label="Pratinjau PDF">
+    <div class="pdf-modal-card">
+      <div class="pdf-modal-head"><strong id="pdfModalTitle">Pratinjau PDF</strong><button id="closePdfModal" class="file-action" type="button">Tutup ✕</button></div>
+      <iframe id="pdfFrame" title="Pratinjau dokumen PDF"></iframe>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
