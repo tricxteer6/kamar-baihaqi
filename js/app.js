@@ -92,19 +92,41 @@ function renderBuckets() {
   `).join("");
 
   $("bucketCards").innerHTML = BUCKETS.map((bucket) => {
-    const data = bucketData.get(bucket) || { files: [], folders: [] };
-    const fileCount = data.files.length;
-    const folderCount = data.folders.length;
-    const complete = fileCount >= MIN_FILES_PER_BUCKET;
-    return `
-      <article class="bucket-card" data-bucket="${escapeHtml(bucket)}" tabindex="0" role="button" aria-label="Buka ${escapeHtml(bucket)}">
-        <div class="bucket-card-top"><div class="icon">▤</div><span class="target-badge ${complete ? "complete" : "pending"}">${complete ? "Minimum ≥3 terpenuhi" : `Perlu ${MIN_FILES_PER_BUCKET - fileCount} file lagi`}</span></div>
-        <b>${escapeHtml(bucket)}</b>
-        <small>${escapeHtml(BUCKET_DESCRIPTIONS[bucket] || "Storage bucket")}</small>
-        <div class="card-bottom"><span>${folderCount} folder · ${fileCount} file tersimpan</span><span>Buka →</span></div>
-      </article>
-    `;
-  }).join("");
+  const data = bucketData.get(bucket) || {
+    files: [],
+    folders: []
+  };
+
+  const fileCount = data.files.length;
+  const folderCount = data.folders.length;
+
+  return `
+    <article
+      class="bucket-card"
+      data-bucket="${escapeHtml(bucket)}"
+      tabindex="0"
+      role="button"
+      aria-label="Buka ${escapeHtml(bucket)}"
+    >
+      <div class="icon">▤</div>
+
+      <b>${escapeHtml(bucket)}</b>
+
+      <small>
+        ${escapeHtml(
+          BUCKET_DESCRIPTIONS[bucket] || "Storage bucket"
+        )}
+      </small>
+
+      <div class="card-bottom">
+        <span>
+          ${folderCount} folder · ${fileCount} file tersimpan
+        </span>
+        <span>Buka →</span>
+      </div>
+    </article>
+  `;
+}).join("");
 
   document.querySelectorAll("[data-bucket]").forEach((element) => {
     const handler = () => openBucket(element.dataset.bucket);
