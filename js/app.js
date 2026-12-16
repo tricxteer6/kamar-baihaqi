@@ -98,10 +98,10 @@ function renderBuckets() {
     const complete = fileCount >= MIN_FILES_PER_BUCKET;
     return `
       <article class="bucket-card" data-bucket="${escapeHtml(bucket)}" tabindex="0" role="button" aria-label="Buka ${escapeHtml(bucket)}">
-        <div class="bucket-card-top"><div class="icon">▤</div><span class="target-badge ${complete ? "complete" : "pending"}">${complete ? "Target tercapai" : `${fileCount}/3 file`}</span></div>
+        <div class="bucket-card-top"><div class="icon">▤</div><span class="target-badge ${complete ? "complete" : "pending"}">${complete ? "Minimum ≥3 terpenuhi" : `Perlu ${MIN_FILES_PER_BUCKET - fileCount} file lagi`}</span></div>
         <b>${escapeHtml(bucket)}</b>
         <small>${escapeHtml(BUCKET_DESCRIPTIONS[bucket] || "Storage bucket")}</small>
-        <div class="card-bottom"><span>${folderCount} folder · ${fileCount} file</span><span>Buka →</span></div>
+        <div class="card-bottom"><span>${folderCount} folder · ${fileCount} file tersimpan</span><span>Buka →</span></div>
       </article>
     `;
   }).join("");
@@ -335,6 +335,7 @@ async function reloadActiveBucket() {
   updateOverviewStats();
 }
 
+// Tidak ada batas maksimal jumlah file. Ketentuan praktikum adalah MINIMAL 3 file per bucket.
 async function uploadFiles(fileList) {
   if (!client()) return toast("Konfigurasi Supabase belum tersedia.");
   if (!activeBucket) return toast("Pilih bucket terlebih dahulu.");

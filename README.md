@@ -5,7 +5,7 @@ Aplikasi penyimpanan dokumen berbasis HTML, CSS, JavaScript, Supabase Storage, d
 ## Pembaruan untuk rubrik UAS
 - Menyediakan lima bucket sesuai nama tugas.
 - Tombol "Siapkan Folder Standar" membuat struktur folder rekomendasi pada kelima bucket.
-- Dashboard menampilkan hitungan file setiap bucket dan penanda target minimal 3 file.
+- Dashboard menampilkan jumlah file sebenarnya pada setiap bucket. Target praktikum adalah MINIMAL 3 file per bucket (3, 4, 5, 10, dan seterusnya tetap diperbolehkan); aplikasi tidak menetapkan batas maksimal jumlah file.
 - Upload melalui tombol dan drag-and-drop.
 - Pencarian menelusuri seluruh folder dalam bucket yang sedang dipilih.
 - Preview PDF melalui signed URL.
@@ -31,7 +31,7 @@ Aplikasi penyimpanan dokumen berbasis HTML, CSS, JavaScript, Supabase Storage, d
    - `bucket-arsip`
 4. Bucket disarankan tetap Private. Fitur preview/download menggunakan signed URL.
 5. Klik tombol **Siapkan Folder Standar** pada dashboard. Jika kebijakan Storage mengizinkan upload, folder placeholder dibuat.
-6. Buka setiap bucket dan upload minimal 3 file berformat PDF, DOCX, XLSX, atau JPG. Gunakan dokumen dummy untuk pengujian.
+6. Buka setiap bucket dan upload minimal 3 file berformat PDF, DOCX, XLSX, atau JPG pada setiap bucket. Jumlah di atas 3 file tetap diperbolehkan; tidak ada batas maksimal 3 file dari aplikasi. Gunakan dokumen dummy untuk pengujian.
 
 ## Menjalankan lokal
 Jalankan `index.html` menggunakan VS Code Live Server (jangan membuka dengan skema `file://`).
