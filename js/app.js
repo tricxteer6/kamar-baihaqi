@@ -213,17 +213,29 @@ async function refreshAllBuckets() {
   $("connectionLabel").textContent = "Supabase terhubung";
 }
 
-function showOverview() {
+
+async function showOverview() {
   activeBucket = null;
   activeFolder = "";
   isSearching = false;
+
   $("overviewView").classList.remove("hidden");
   $("bucketView").classList.add("hidden");
   $("pageTitle").textContent = "Overview";
   $("overviewNav").classList.add("active");
+
+  // Tampilkan status memuat, bukan angka 0 sementara.
+  $("fileCount").textContent = "Memuat...";
+  $("folderCount").textContent = "Memuat...";
+
   renderBuckets();
-  updateOverviewStats();
+
+  // Ambil ulang seluruh data dari 5 bucket.
+  if (client()) {
+    await refreshAllBuckets();
+  }
 }
+
 
 async function openBucket(bucket) {
   activeBucket = bucket;
